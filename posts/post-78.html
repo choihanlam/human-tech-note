@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="국가 핵심인프라 안보 TF와 사이버복원력 정책을 IT 자산관리, 기업 정보보호 Governance, NIST CSF 2.0, 기술경영 관점에서 분석합니다." />
+  <meta name="author" content="최한람" />
+  <meta name="keywords" content="국가사이버보안, 사이버복원력, Security Governance, ITAM, SBOM, 기술경영" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Human Tech Note" />
+  <meta property="og:title" content="국가 사이버보안 대응체계는 왜 다시 설계되어야 하는가" />
+  <meta property="og:description" content="AI 시대의 사이버 위협과 국가·기업의 실행역량, 그리고 사이버 복원력" />
+  <meta property="og:url" content="https://choihanlam.github.io/human-tech-note/posts/post-78.html" />
+  <title>국가 사이버보안 대응체계는 왜 다시 설계되어야 하는가 · Human Tech Note</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.34.0/tabler-icons.min.css" />
+
+  <style>
+    :root {
+      --bg:#08090a;
+      --panel:rgba(255,255,255,.052);
+      --panel-strong:rgba(255,255,255,.075);
+      --line:rgba(255,255,255,.12);
+      --text:#f1f3ef;
+      --muted:#a6aca4;
+      --hint:#747a73;
+      --orange:#ff4e1c;
+      --orange-soft:#ff8256;
+      --green:#64d3a7;
+      --yellow:#e8b45a;
+      --purple:#a99bff;
+      --blue:#79a9ff;
+      --radius:24px;
+      --radius-lg:32px;
+      --shadow:0 24px 70px rgba(0,0,0,.24);
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+      letter-spacing:-.012em;
+      line-height:1.78;
+      word-break:keep-all;
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+
+    .bgfx {
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      pointer-events:none;
+      background:
+        radial-gradient(55% 42% at 14% 14%,rgba(22,143,94,.34),transparent 68%),
+        radial-gradient(48% 46% at 86% 42%,rgba(20,102,78,.28),transparent 72%),
+        radial-gradient(44% 40% at 62% 8%,rgba(90,172,120,.15),transparent 70%),
+        radial-gradient(70% 60% at 50% 105%,rgba(7,61,46,.25),transparent 74%),
+        #07080a;
+    }
+
+    .reading-progress {
+      position:fixed;
+      left:0;
+      top:0;
+      z-index:80;
+      width:0;
+      height:3px;
+      background:linear-gradient(90deg,var(--orange),var(--yellow));
+    }
+
+    .nav {
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid var(--line);
+      background:rgba(10,12,11,.86);
+      backdrop-filter:blur(16px);
+    }
+    .nav-inner {
+      width:min(1120px,calc(100% - 36px));
+      min-height:64px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .brand small { color:var(--muted); font-size:13px; font-weight:500; }
+    .nav-links { margin-left:auto; display:flex; align-items:center; gap:18px; }
+    .nav-links a { color:var(--muted); font-size:14px; font-weight:650; }
+    .nav-links a:hover { color:var(--text); }
+    .portfolio-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      margin-left:4px;
+      padding:9px 15px;
+      border-radius:100px;
+      background:var(--orange);
+      color:white !important;
+      font-weight:800 !important;
+    }
+
+    .page {
+      width:min(900px,calc(100% - 36px));
+      margin:0 auto;
+      padding:52px 0 90px;
+    }
+
+    .hero {
+      position:relative;
+      overflow:hidden;
+      padding:46px 44px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+      box-shadow:var(--shadow);
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      right:-110px;
+      top:-130px;
+      width:340px;
+      height:340px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(255,78,28,.22),transparent 68%);
+      pointer-events:none;
+    }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .chip {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 12px;
+      border-radius:100px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .chip-primary { background:#edeafb; color:#4937aa; }
+    .chip-secondary { background:rgba(100,211,167,.12); color:#7de0b7; border:1px solid rgba(100,211,167,.25); }
+    .hero h1 {
+      position:relative;
+      z-index:1;
+      margin:0;
+      max-width:760px;
+      font-size:clamp(38px,6vw,64px);
+      line-height:1.06;
+      letter-spacing:-.05em;
+      font-weight:760;
+    }
+    .subtitle {
+      position:relative;
+      z-index:1;
+      margin:18px 0 0;
+      color:#d8ddd7;
+      font-size:clamp(19px,3vw,26px);
+      line-height:1.45;
+      font-weight:650;
+    }
+    .meta {
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 16px;
+      margin-top:26px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .meta span { display:inline-flex; align-items:center; gap:6px; }
+
+    .toc {
+      margin:24px 0 0;
+      padding:24px 26px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--panel);
+    }
+    .toc-title { display:flex; align-items:center; gap:8px; margin-bottom:11px; font-weight:800; }
+    .toc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 18px; }
+    .toc a { color:var(--muted); font-size:14px; }
+    .toc a:hover { color:var(--orange-soft); }
+
+    article { margin-top:34px; }
+    .section { scroll-margin-top:92px; margin:66px 0; }
+    .section h2 {
+      margin:0 0 22px;
+      font-size:clamp(27px,4vw,38px);
+      line-height:1.25;
+      letter-spacing:-.035em;
+    }
+    .section h3 {
+      margin:38px 0 13px;
+      font-size:22px;
+      line-height:1.35;
+      letter-spacing:-.025em;
+    }
+    .section p { margin:0 0 20px; color:#d9ddd8; font-size:17px; }
+    .section strong { color:white; }
+    .lead { font-size:19px !important; line-height:1.78; color:#edf0ec !important; }
+
+    .question-box {
+      margin:30px 0;
+      padding:30px;
+      border:1px solid rgba(255,78,28,.35);
+      border-radius:var(--radius);
+      background:linear-gradient(135deg,rgba(255,78,28,.13),rgba(255,130,86,.045));
+    }
+    .question-box .label {
+      display:flex;
+      align-items:center;
+      gap:7px;
+      margin-bottom:10px;
+      color:var(--orange-soft);
+      font-size:13px;
+      font-weight:850;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+    .question-box blockquote {
+      margin:0;
+      font-size:clamp(21px,3.3vw,29px);
+      line-height:1.48;
+      font-weight:720;
+      letter-spacing:-.025em;
+    }
+
+    .comparison {
+      overflow:hidden;
+      margin:28px 0;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--panel);
+    }
+    .comparison table { width:100%; border-collapse:collapse; }
+    .comparison th,
+    .comparison td { padding:17px 18px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .comparison th { color:white; background:rgba(255,255,255,.04); font-size:14px; }
+    .comparison td { color:var(--muted); font-size:14px; }
+    .comparison tr:last-child td { border-bottom:0; }
+    .comparison td:first-child { width:24%; color:#f0f2ef; font-weight:760; }
+
+    .flow {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:10px;
+      margin:30px 0 10px;
+    }
+    .flow-step {
+      position:relative;
+      min-height:125px;
+      padding:18px 14px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:var(--panel);
+      text-align:center;
+    }
+    .flow-step:not(:last-child)::after {
+      content:"→";
+      position:absolute;
+      right:-18px;
+      top:44%;
+      z-index:2;
+      color:var(--hint);
+      font-size:18px;
+    }
+    .flow-step i { display:block; margin-bottom:9px; color:var(--green); font-size:28px; }
+    .flow-step b { display:block; margin-bottom:5px; font-size:14px; }
+    .flow-step span { display:block; color:var(--muted); font-size:12px; line-height:1.5; }
+
+    .asset-list { display:grid; gap:15px; margin-top:26px; }
+    .asset-card {
+      display:grid;
+      grid-template-columns:62px minmax(0,1fr);
+      gap:18px;
+      padding:25px 27px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--panel);
+      transition:transform .2s ease,background .2s ease,border-color .2s ease;
+    }
+    .asset-card:hover {
+      transform:translateY(-2px);
+      background:var(--panel-strong);
+      border-color:rgba(255,255,255,.2);
+    }
+    .asset-num {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      background:rgba(255,78,28,.13);
+      color:var(--orange-soft);
+      font-size:16px;
+      font-weight:900;
+    }
+    .asset-card h3 { margin:0 0 8px; font-size:21px; }
+    .asset-card p { margin:0 0 13px; color:var(--muted); font-size:15px; line-height:1.75; }
+    .control-question {
+      display:flex;
+      gap:8px;
+      padding-top:12px;
+      border-top:1px dashed var(--line);
+      color:#dfe4df;
+      font-size:13px;
+      font-weight:650;
+      line-height:1.6;
+    }
+    .control-question i { flex:0 0 auto; margin-top:2px; color:var(--yellow); }
+
+    .model-grid {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:12px;
+      margin:28px 0;
+    }
+    .model-card {
+      padding:21px 16px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:var(--panel);
+    }
+    .model-card i { color:var(--green); font-size:25px; }
+    .model-card b { display:block; margin:10px 0 7px; font-size:15px; }
+    .model-card span { display:block; color:var(--muted); font-size:12px; line-height:1.55; }
+
+    .field-table {
+      overflow-x:auto;
+      margin:28px 0;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--panel);
+    }
+    .field-table table { width:100%; min-width:720px; border-collapse:collapse; }
+    .field-table th,
+    .field-table td { padding:15px 17px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .field-table th { background:rgba(255,255,255,.04); color:#f2f4f1; font-size:13px; }
+    .field-table td { color:var(--muted); font-size:13px; }
+    .field-table tr:last-child td { border-bottom:0; }
+    .field-table td:first-child { color:white; font-weight:750; }
+
+    .checklist {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin:28px 0;
+      padding:0;
+      list-style:none;
+    }
+    .checklist li {
+      display:flex;
+      gap:10px;
+      padding:17px 18px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:var(--panel);
+      color:#dce1dc;
+      font-size:14px;
+      line-height:1.6;
+    }
+    .checklist i { flex:0 0 auto; margin-top:2px; color:var(--green); font-size:19px; }
+
+    .insight {
+      margin:30px 0;
+      padding:28px 30px;
+      border-left:4px solid var(--green);
+      border-radius:0 var(--radius) var(--radius) 0;
+      background:rgba(100,211,167,.08);
+    }
+    .insight b { display:block; margin-bottom:8px; color:var(--green); font-size:14px; }
+    .insight p { margin:0; color:#e8ece8; font-size:17px; }
+
+    .references {
+      margin-top:70px;
+      padding:28px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--panel);
+    }
+    .references h2 { margin:0 0 16px; font-size:23px; }
+    .references ol { margin:0; padding-left:21px; }
+    .references li { margin:10px 0; color:var(--muted); font-size:14px; line-height:1.65; }
+    .references a { color:#cfd8ff; text-decoration:underline; text-underline-offset:3px; }
+
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+    .tag { padding:7px 11px; border:1px solid var(--line); border-radius:100px; color:var(--muted); font-size:12px; }
+
+    .post-nav {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:13px;
+      margin-top:48px;
+    }
+    .post-nav a {
+      min-height:102px;
+      padding:20px 22px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:var(--panel);
+      transition:background .2s ease,border-color .2s ease;
+    }
+    .post-nav a:hover { background:var(--panel-strong); border-color:rgba(255,255,255,.2); }
+    .post-nav .next { text-align:right; }
+    .post-nav span { display:block; color:var(--hint); font-size:12px; font-weight:700; }
+    .post-nav b { display:block; margin-top:7px; color:#e9ece9; font-size:14px; line-height:1.5; }
+
+    footer {
+      width:min(900px,calc(100% - 36px));
+      margin:0 auto;
+      padding:0 0 50px;
+      color:var(--hint);
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (max-width:820px) {
+      .nav-links a:not(.portfolio-btn) { display:none; }
+      .hero { padding:34px 26px; }
+      .toc-grid { grid-template-columns:1fr; }
+      .flow { grid-template-columns:1fr; }
+      .flow-step { min-height:auto; text-align:left; }
+      .flow-step i { display:inline-block; margin:0 8px 0 0; vertical-align:middle; }
+      .flow-step b { display:inline; }
+      .flow-step span { margin:6px 0 0 36px; }
+      .flow-step:not(:last-child)::after { content:"↓"; right:50%; top:auto; bottom:-21px; }
+      .model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+
+    @media (max-width:600px) {
+      body { word-break:normal; }
+      .page { width:min(100% - 24px,900px); padding-top:24px; }
+      .nav-inner { width:calc(100% - 24px); }
+      .brand small { display:none; }
+      .hero { padding:30px 22px; border-radius:24px; }
+      .hero h1 { font-size:40px; }
+      .subtitle { font-size:19px; }
+      .section { margin:50px 0; }
+      .section p { font-size:16px; }
+      .question-box { padding:23px; }
+      .comparison { overflow-x:auto; }
+      .comparison table { min-width:630px; }
+      .asset-card { grid-template-columns:1fr; padding:22px; }
+      .asset-num { width:46px; height:46px; border-radius:15px; }
+      .model-grid,.checklist,.post-nav { grid-template-columns:1fr; }
+      .post-nav .next { text-align:left; }
+      .references { padding:22px; }
+    }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"국가 사이버보안 대응체계는 왜 다시 설계되어야 하는가","alternativeHeadline":"AI 시대의 사이버 위협과 국가·기업의 실행역량, 그리고 사이버 복원력","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"최한람"},"publisher":{"@type":"Organization","name":"Human Tech Note"},"mainEntityOfPage":"https://choihanlam.github.io/human-tech-note/posts/post-78.html","keywords":["국가 사이버보안","Cyber Resilience","Security Governance","SBOM","기술경영"]}</script>
+<link rel="canonical" href="https://choihanlam.github.io/human-tech-note/posts/post-78.html" />
+</head>
+
+<body><div class="bgfx" aria-hidden="true"></div><div class="reading-progress" id="readingProgress" aria-hidden="true"></div><nav class="nav" aria-label="주요 메뉴"><div class="nav-inner"><a class="brand" href="../index.html"><i class="ti ti-book-2"></i>Human Tech Note <small>by 최한람</small></a><div class="nav-links"><a href="../index.html#published">Archive</a><a href="../index.html#research">Research</a><a class="portfolio-btn" href="../index.html#about"><i class="ti ti-user"></i> 포트폴리오</a></div></div></nav><main class="page"><header class="hero"><div class="chips"><span class="chip chip-primary"><i class="ti ti-shield-lock"></i> Security Governance</span><span class="chip chip-secondary"><i class="ti ti-news"></i> Main Insight · 오늘의 핵심 뉴스</span></div><h1>국가 사이버보안 대응체계는 왜 다시 설계되어야 하는가</h1><p class="subtitle">AI 시대의 사이버 위협과 국가·기업의 실행역량, 그리고 사이버 복원력</p><div class="meta"><span><i class="ti ti-calendar"></i> 2026년 12월 3일 (목)</span><span><i class="ti ti-clock"></i> 약 9분</span><span><i class="ti ti-file-text"></i> #78</span><span>최한람</span></div></header><aside class="toc" aria-label="목차"><div class="toc-title"><i class="ti ti-list"></i> 이 글의 구조</div><div class="toc-grid"><a href="#intro">1. 국가 사이버보안의 새로운 전환점</a><a href="#structure">2. 국가 사이버보안 대응체계의 구조적 과제</a><a href="#ai">3. AI 시대에는 공격과 방어의 시간 차이가 중요하다</a><a href="#assets">4. 국가 차원의 IT 자산 전수조사가 중요한 이유</a><a href="#resilience">5. Cybersecurity에서 Cyber Resilience로</a><a href="#governance">6. 국가 사이버보안과 기업 Governance의 연결</a><a href="#mot">7. 기술경영 관점에서 바라본 정보보호 투자</a><a href="#practice">8. 정보보호 PM이라면 무엇을 준비해야 하는가</a><a href="#conclusion">9. 마치며 — 보안기술에서 대응역량으로</a></div></aside><article><section class="section" id="intro"><h2>1. 국가 사이버보안의 새로운 전환점</h2><p class="lead">최근 국내 사이버 침해사고와 정부의 정보보호 정책을 살펴보면서 하나의 질문을 다시 생각하게 되었다.</p><div class="question-box"><div class="label"><i class="ti ti-message-question"></i>핵심 질문</div><blockquote>우리는 사이버 공격을 방어하기 위한 기술을 확보하고 있는가, 아니면 사이버 위협에 대응할 수 있는 운영체계를 확보하고 있는가?</blockquote></div><p>두 질문은 비슷해 보이지만 본질적으로 다르다. 방화벽, IPS, WAF, EDR과 같은 보안솔루션을 도입하는 것은 기술적 방어역량을 확보하는 활동이다. 그러나 새로운 위협을 식별하고, 영향을 받는 자산을 확인하며, 관계기관과 정보를 공유하고, 신속하게 의사결정하여 피해를 최소화하는 것은 조직의 운영역량에 해당한다.</p><p>12월 2일 청와대는 국가 핵심인프라 안보 TF 회의를 개최했다. 에너지, 통신, 교통·물류, 수자원, 의료를 중심으로 복합적인 안보 위험을 점검하고 연말까지 강화방안을 마련할 계획이다. 사이버보안 대책뿐 아니라 공급망과 기술·데이터 유출 문제도 검토 대상이다.[1]</p><div class="comparison"><table><thead><tr><th scope="col">일자</th><th scope="col">주요 정책 및 활동</th></tr></thead><tbody><tr><td>2026.11.12</td><td>국가 사이버복원력 강화 TF 출범 [2]</td></tr><tr><td>2026.11.13</td><td>민·관·군 전체 IT 자산 관리 점검 (11.15 공개) [3]</td></tr><tr><td>2026.11.18</td><td>민·관·군 사이버안보 긴급대책 회의 관련 공개 [4]</td></tr><tr><td>2026.11.27</td><td>해킹 2차 피해 방지 점검 관련 공개 [5]</td></tr><tr><td>2026.12.02</td><td>국가 핵심인프라 안보 TF 회의 [1]</td></tr></tbody></table></div><p>이러한 정책 흐름은 국가 사이버보안의 범위가 개별 시스템의 보호에서 국가 전체의 위험관리와 필수 서비스의 연속성 확보로 확장되고 있음을 보여준다. 다만 TF 출범과 회의 개최는 정책 수립 과정이며, 최종 대책이 확정되었다는 의미는 아니다.</p></section>
+<section class="section" id="structure"><h2>2. 국가 사이버보안 대응체계의 구조적 과제</h2><p>우리나라의 사이버보안 대응체계는 민간, 공공, 국방, 금융 및 개인정보보호 등 영역별 전문성을 기반으로 구성되어 있다.</p><div class="comparison"><table><thead><tr><th scope="col">기관</th><th scope="col">주요 기능</th></tr></thead><tbody><tr><td>국가안보실</td><td>국가 사이버안보 정책 총괄·조정</td></tr><tr><td>국가정보원</td><td>국가·공공 분야 사이버안보</td></tr><tr><td>과학기술정보통신부·KISA</td><td>민간 분야 침해사고 예방 및 대응 지원</td></tr><tr><td>국방부</td><td>국방 분야 사이버방어</td></tr><tr><td>금융위원회·금융감독원·금융보안원</td><td>금융 분야 정책·감독·보안 대응</td></tr><tr><td>개인정보보호위원회</td><td>개인정보보호 정책·유출사고 조사 및 감독</td></tr></tbody></table></div><p style="font-size:13px;color:var(--muted)">기관별 기능을 단순화한 설명이며, 법적 권한과 사고별 지휘·보고체계는 관련 법령과 상황에 따라 다르다.</p><p>영역별 대응체계는 전문성을 확보한다는 장점이 있다. 그러나 공급망을 통해 취약점이 확산되거나 통신 인프라의 침해가 금융·의료·공공서비스로 연결되는 상황에서는 개별 기관의 대응만으로 전체 위험을 관리하기 어렵다.</p><h3>Figure 1. 국가 사이버보안 공동대응 개념모형</h3><div class="insight"><b>Governance &amp; Coordination</b><p>국가 정책 총괄·조정 ↔ 공공·민간·국방·금융·개인정보·핵심인프라 관계기관</p></div><div class="flow"><div class="flow-step"><i class="ti ti-database"></i><b>자산 식별</b><span>서비스와 의존관계</span></div><div class="flow-step"><i class="ti ti-radar"></i><b>위협정보 공유</b><span>공동 상황인식</span></div><div class="flow-step"><i class="ti ti-shield-check"></i><b>위험평가</b><span>영향과 우선순위</span></div><div class="flow-step"><i class="ti ti-activity"></i><b>사고 대응</b><span>책임과 의사결정</span></div><div class="flow-step"><i class="ti ti-refresh"></i><b>복구·학습</b><span>필수 기능 유지</span></div></div><div class="model-grid"><div class="model-card"><i class="ti ti-bolt"></i><b>에너지</b><span>전력·공급</span></div><div class="model-card"><i class="ti ti-antenna"></i><b>통신</b><span>연결성</span></div><div class="model-card"><i class="ti ti-truck"></i><b>교통·물류</b><span>이동·유통</span></div><div class="model-card"><i class="ti ti-droplet"></i><b>수자원</b><span>필수 자원</span></div><div class="model-card"><i class="ti ti-heart-pulse"></i><b>의료</b><span>환자·의료 서비스</span></div></div><p style="font-size:13px;color:var(--muted)">정부 발표를 바탕으로 재구성한 필자의 개념모형. 공식 조직도나 법적 지휘체계가 아니다.</p><p>핵심은 모든 기능을 하나의 기관에 집중시키는 것이 아니라, 분산된 전문성이 하나의 대응체계 안에서 작동하도록 설계하는 것이다. 위협정보 공유, 사고 유형별 책임과 권한, 산업 간 상호의존성 파악, 사고 조사 결과의 정책 환류가 필요하다.</p></section>
+<section class="section" id="ai"><h2>3. AI 시대에는 공격과 방어의 시간 차이가 중요하다</h2><p>생성형 AI와 AI Agent의 발전은 취약점 분석, 피싱 메시지 생성 등 일부 공격 활동의 비용과 시간을 줄일 수 있다. 반면 방어조직은 취약점이 발견되면 영향을 받는 시스템을 식별하고, 서비스 영향도와 변경관리 절차를 고려하여 패치 적용 여부를 검토해야 한다.</p><p>여기에서 공격과 방어 사이의 시간적 비대칭성이 발생한다. 공격자의 자동화 속도가 빨라지는 상황에서 방어조직의 자산관리와 의사결정이 수작업에 의존한다면 대응 속도에는 구조적 한계가 생긴다.</p><p>AI 기반 보안솔루션의 도입은 중요한 선택지가 될 수 있다. 그러나 AI를 활용하기 이전에 정확한 자산정보, 신뢰할 수 있는 로그, 표준화된 대응 프로세스와 명확한 책임체계가 확보되어야 한다.</p><div class="insight"><b>Human Tech Note의 관점</b><p><strong>AI는 잘 설계된 운영체계의 실행 속도를 높일 수 있지만, 잘못 설계된 운영체계를 자동으로 해결해 주지는 않는다.</strong></p></div></section>
+<section class="section" id="assets"><h2>4. 국가 차원의 IT 자산 전수조사가 중요한 이유</h2><p>11월 13일 민·관·군 IT 자산관리 점검에서 주목한 부분은 운영환경과 구성정보의 정합성이다.[3] 소프트웨어 공급망의 취약점 영향 범위를 파악하기 위한 SBOM(Software Bill of Materials) 역시 중요한 수단이다.</p><p>이 부분은 과거 기업에서 IT기획 및 정보보호 업무를 수행하면서 경험했던 문제와 연결된다. IT 자산관리는 단순히 서버, 네트워크 장비, 데이터베이스의 수량을 파악하는 업무가 아니다. 새로운 취약점이 발견되었을 때 다음 질문에 답할 수 있어야 한다.</p><ul class="checklist"><li><i class="ti ti-check"></i><span>해당 소프트웨어를 사용하는 시스템은 어디에 있는가?</span></li><li><i class="ti ti-check"></i><span>시스템의 버전과 네트워크 연결구조는 무엇인가?</span></li><li><i class="ti ti-check"></i><span>외부 인터넷에 노출되어 있는가?</span></li><li><i class="ti ti-check"></i><span>중단 시 어떤 서비스에 영향을 미치는가?</span></li><li><i class="ti ti-check"></i><span>조치 책임자는 누구이며, 언제까지 조치할 수 있는가?</span></li><li><i class="ti ti-check"></i><span>즉시 패치하기 어렵다면 어떤 대체통제를 적용할 것인가?</span></li></ul><p>이러한 질문에 신속하게 답변할 수 없다면 취약점 관리의 시작부터 지연될 수밖에 없다. 결국 IT Asset Management는 자산의 수량을 관리하는 행정적 활동이 아니라 사이버 위험관리의 기초 데이터 인프라라고 볼 수 있다.</p></section>
+<section class="section" id="resilience"><h2>5. Cybersecurity에서 Cyber Resilience로</h2><p>11월 출범한 국가 사이버복원력 강화 TF와 12월 2일 회의를 개최한 국가 핵심인프라 안보 TF는 서로 다른 정책 추진체계이지만, 핵심 기능의 지속성 확보라는 공통 관점에서 살펴볼 수 있다.[1][2]</p><p>에너지, 통신, 교통·물류, 수자원, 의료 등의 핵심인프라에서는 침해사고 자체뿐 아니라 사고로 인한 서비스 중단과 국민 생활의 피해가 중요하다.</p><div class="comparison"><table><thead><tr><th scope="col">구분</th><th scope="col">예방·방어 중심</th><th scope="col">사이버 복원력 중심</th></tr></thead><tbody><tr><td>핵심 목적</td><td>침해사고 예방</td><td>필수 기능과 서비스 유지</td></tr><tr><td>주요 활동</td><td>접근통제·보호·탐지</td><td>예방·탐지·대응·복구·적응</td></tr><tr><td>관리 대상</td><td>시스템과 데이터</td><td>서비스와 업무 의존관계</td></tr><tr><td>성과지표</td><td>탐지율·조치율</td><td>피해 규모·복구시간·서비스 지속성</td></tr><tr><td>의사결정</td><td>기술적 위험</td><td>기술·사업·사회적 위험</td></tr></tbody></table></div><h3>Figure 2. NIST CSF 2.0과 사이버 복원력</h3><div class="insight"><b>GOVERN · 거버넌스</b><p>전략, 정책, 책임 및 위험관리 원칙을 나머지 다섯 기능에 연결</p></div><div class="model-grid"><div class="model-card"><i class="ti ti-search"></i><b>Identify</b><span>자산·위험 식별</span></div><div class="model-card"><i class="ti ti-shield"></i><b>Protect</b><span>보호</span></div><div class="model-card"><i class="ti ti-radar"></i><b>Detect</b><span>탐지</span></div><div class="model-card"><i class="ti ti-activity"></i><b>Respond</b><span>대응</span></div><div class="model-card"><i class="ti ti-refresh"></i><b>Recover</b><span>복구</span></div></div><p style="font-size:13px;color:var(--muted)">NIST CSF 2.0의 여섯 기능을 재구성한 개념도. 기능은 순차적 단계에 한정되지 않고 상호 연계되어 작동한다. [7]</p><p>사이버 복원력은 예방을 대체하지 않는다. 예방과 방어를 포함하면서 사고 이후의 대응, 복구, 학습까지 관리 범위를 확장한다.</p><p>공군에서 미션 크리티컬 시스템을 운영하고 이후 디지털 플랫폼의 인프라 구조개선과 서비스 안정화 업무를 수행하면서 공통적으로 중요하게 생각했던 부분 역시 서비스 연속성이었다. 시스템 장애의 예방과 함께 대체 시스템 전환, 데이터 복구, 정상 서비스 재개 역량이 필요하다.</p></section>
+<section class="section" id="governance"><h2>6. 국가 사이버보안과 기업 Governance의 연결</h2><p>국가의 사이버보안 대응체계를 기업의 정보보호 관리체계에 대응시켜 보면 상당한 공통점이 존재한다.</p><div class="comparison"><table><thead><tr><th scope="col">국가 차원</th><th scope="col">기업 차원</th></tr></thead><tbody><tr><td>국가안보 정책 총괄·조정</td><td>경영진·CISO·정보보호위원회</td></tr><tr><td>관계기관 공동대응</td><td>정보보호·IT·개발·법무·사업부서</td></tr><tr><td>국가 IT 자산 식별</td><td>ITAM·CMDB·SBOM</td></tr><tr><td>사이버 위협정보 공유</td><td>CTI·SIEM·EDR·XDR</td></tr><tr><td>핵심인프라 보호</td><td>핵심 업무시스템 및 서비스 보호</td></tr><tr><td>국가 위기대응 및 복구</td><td>Incident Response·BCP·DR</td></tr><tr><td>정책 개선 및 환류</td><td>내부감사·위험평가·재발방지</td></tr></tbody></table></div><p>기업에서도 보안조직만으로 모든 사이버 위험을 해결할 수는 없다. 정보보호팀은 위협과 위험을 식별하고, IT 운영조직은 기술적 조치를 수행하며, 개발조직은 애플리케이션의 취약점을 개선하고, 경영진은 사업위험과 투자 우선순위를 판단해야 한다.</p><p>따라서 정보보호 Governance의 역할은 개별 부서가 보유한 기술과 정보를 조직 전체의 의사결정 및 실행체계로 연결하는 데 있다. NIST CSF 2.0의 Govern 기능은 사이버보안을 경영전략과 조직의 위험관리 체계에 통합해야 한다는 점을 뒷받침한다.[7]</p></section>
+<section class="section" id="mot"><h2>7. 기술경영 관점에서 바라본 정보보호 투자</h2><p>기술경영전문대학원에서 수행했던 「국내 정보보호 R&amp;D 투자 흐름과 기업 내부 정보보호 역량 분석」 연구에서도 유사한 질문을 다루었다. NTIS의 2015~2025년 정보보호 관련 R&amp;D 과제 1,867건을 수집하고 정제된 1,015건을 기반으로 국가의 기술투자 흐름과 기업 내부역량을 비교하는 탐색적 분석을 수행하였다.[8]</p><div class="model-grid"><div class="model-card"><i class="ti ti-coins"></i><b>Investment</b><span>투자</span></div><div class="model-card"><i class="ti ti-users"></i><b>Human Resources</b><span>전문인력</span></div><div class="model-card"><i class="ti ti-shield-lock"></i><b>Solution</b><span>솔루션</span></div><div class="model-card"><i class="ti ti-settings"></i><b>Operations</b><span>운영</span></div><div class="model-card"><i class="ti ti-hierarchy-3"></i><b>Governance</b><span>거버넌스</span></div></div><p>국가가 AI 보안, 공급망 보안, 사이버 위협 대응 기술에 투자하더라도 기업의 자산 식별, 운영 프로세스, 전문인력 및 의사결정 체계가 충분히 갖춰져 있지 않다면 기술투자가 실제 보안성과로 연결되기 어렵다.</p><h3>Figure 3. 기술투자에서 조직역량으로</h3><div class="flow"><div class="flow-step"><i class="ti ti-cpu"></i><b>Technology</b><span>보안기술·AI</span></div><div class="flow-step"><i class="ti ti-database"></i><b>Resources</b><span>인력·투자·데이터</span></div><div class="flow-step"><i class="ti ti-settings"></i><b>Operations</b><span>표준 절차·운영</span></div><div class="flow-step"><i class="ti ti-hierarchy-3"></i><b>Governance</b><span>책임·권한·위험</span></div><div class="flow-step"><i class="ti ti-shield-check"></i><b>Capability</b><span>실질적 대응역량</span></div></div><div class="insight"><b>Business &amp; Public Value</b><p>서비스 연속성 · 고객 신뢰 · 국민 안전 · 국가 경쟁력</p></div><p style="font-size:13px;color:var(--muted)">필자의 기술경영 관점 개념모형이며, 검증된 인과모형이 아니다.</p><div class="question-box"><div class="label"><i class="ti ti-message-question"></i>투자의 출발점</div><blockquote>우리 조직은 도입한 기술을 실제 위험 감소와 서비스 연속성 확보로 연결할 수 있는가?</blockquote></div><p>다만 기존 연구는 단일 기업을 대상으로 수행한 탐색적 연구이므로, 그 결과를 국가 전체 또는 모든 산업의 보안역량으로 일반화할 수는 없다.</p></section>
+<section class="section" id="practice"><h2>8. 정보보호 PM이라면 무엇을 준비해야 하는가</h2><p>기업의 정보보호 담당자 또는 PM이라면 국가 사이버보안 정책의 변화에 대응하여 다음 과제를 검토할 수 있다.</p><div class="comparison"><table><thead><tr><th scope="col">추진과제</th><th scope="col">관리지표 예시</th></tr></thead><tbody><tr><td>IT 자산 식별 및 현행화</td><td>자산 식별률, 구성정보 정합률</td></tr><tr><td>위험 기반 취약점 관리</td><td>고위험 취약점 조치율, SLA 준수율</td></tr><tr><td>위협정보 공유 및 통합</td><td>탐지시간(MTTD), 초동 대응시간</td></tr><tr><td>침해사고 대응체계 개선</td><td>대응시간, 재발률</td></tr><tr><td>백업 및 재해복구 검증</td><td>복구시험 성공률, RTO·RPO 충족률</td></tr><tr><td>AI 기반 보안운영 고도화</td><td>분석시간, 오탐률, 자동화 정확도</td></tr><tr><td>공급망 보안관리</td><td>협력사 점검률, SBOM 확보율</td></tr><tr><td>정보보호 Governance</td><td>개선과제 이행률, 잔여위험 검토율</td></tr></tbody></table></div><p>성과지표는 단순한 보고자료가 아니라 실제 위험관리와 투자 의사결정에 연결되어야 한다. 자산정보의 정확성이 낮다면 새로운 탐지솔루션 도입보다 자산관리 개선이 먼저일 수 있다. 침해사고 탐지는 신속하지만 복구에 많은 시간이 소요된다면 복구체계 개선을 우선 검토할 수 있다.</p><p>기업의 보안투자는 현재의 병목과 위험을 식별하고, 제한된 자원으로 가장 효과적인 통제 개선을 추진하는 경영 의사결정이어야 한다.</p></section>
+<section class="section" id="conclusion"><h2>9. 마치며 — 보안기술에서 대응역량으로</h2><p>국가 사이버보안 대응체계의 변화는 기업 정보보호 담당자에게도 중요한 시사점을 제공한다. 정보보호는 공격을 차단하는 기술적 활동을 넘어 위협을 식별하고, 자산을 이해하며, 조직 간 정보를 연결하고, 위험을 판단하여 서비스를 유지하는 종합적인 조직역량으로 발전해야 한다.</p><p>국가 차원에서는 민·관·군 및 관계기관의 협력이 필요하며, 기업 차원에서는 경영진, 정보보호조직, IT 운영조직과 사업부서 간의 협력이 필요하다. AI 기술이 발전할수록 이러한 Governance와 운영체계의 중요성은 더욱 높아질 것이다.</p><div class="insight"><b>Human Tech Note의 관점</b><p>사이버보안의 경쟁력은 최신 보안기술을 얼마나 많이 보유하고 있는지가 아니라, <strong>그 기술을 실제 위험 감소와 서비스 연속성으로 얼마나 효과적으로 전환할 수 있는가</strong>에 달려 있다고 생각한다.</p></div></section><section class="references" aria-labelledby="references-title"><h2 id="references-title">참고 자료</h2><ol><li><a href="https://www.president.go.kr/actually/kP1D7oeu" target="_blank" rel="noopener noreferrer">청와대 (2026.12.02), 국가 핵심인프라 안보 TF 본격 가동</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=289460" target="_blank" rel="noopener noreferrer">국가인공지능전략위원회 (2026.11.12), 국가 사이버복원력 강화 TF 출범</a></li><li><a href="https://www.president.go.kr/actually/4c5oz7GJ" target="_blank" rel="noopener noreferrer">국가안보실 (2026.11.15 공개), 민·관·군 전체 IT 자산 관리 점검 (11.13)</a></li><li><a href="https://www.president.go.kr/actually/R385jWVP" target="_blank" rel="noopener noreferrer">국가안보실 (2026.11.18 공개), 민관군 사이버안보 긴급대책 회의 개최</a></li><li><a href="https://www.president.go.kr/actually/r90MD0XL" target="_blank" rel="noopener noreferrer">국가안보실 (2026.11.27 공개), 해킹 2차 피해 근본적 방지 점검</a></li><li><a href="https://www.yna.co.kr/view/AKR20261202160600001" target="_blank" rel="noopener noreferrer">연합뉴스 (2026.12.02), 핵심인프라 안보 TF 회의</a></li><li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST (2024), Cybersecurity Framework 2.0</a></li><li>최한람 (2026), 국내 정보보호 R&amp;D 투자 흐름과 기업 내부 정보보호 역량 분석, 서강대학교 기술경영전문대학원 산학연계 프로젝트.</li></ol><h2 style="margin-top:26px">Related Articles</h2><ul><li><a href="post-54.html">AI 시대의 보안 자산은 무엇인가</a></li><li><a href="post-64.html">국가 R&amp;D 투자와 기업 보안역량은 같은 방향을 보고 있는가</a></li></ul></section><div class="tags" aria-label="태그"><span class="tag">#국가사이버보안</span><span class="tag">#정보보호</span><span class="tag">#CyberResilience</span><span class="tag">#SecurityGovernance</span><span class="tag">#AI보안</span><span class="tag">#SBOM</span><span class="tag">#기술경영</span></div><nav class="post-nav" aria-label="관련 글"><a href="post-77.html"><span><i class="ti ti-arrow-left"></i> 이전 글 · #77</span><b>정상적인 API 요청은 왜 보안 위협이 되는가</b></a><a class="next" href="../index.html#published"><span>아카이브 <i class="ti ti-arrow-right"></i></span><b>전체 글 보기</b></a></nav></article></main>
+  <footer>
+    <p>Human Tech Note는 AI·데이터·보안·조직의 문제를 실무와 연구의 관점에서 분석합니다.</p>
+    <p>© 2026 최한람 · Human Tech Note</p>
+  </footer>
+
+  <script>
+    (function () {
+      const progress = document.getElementById("readingProgress");
+      function updateProgress() {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop;
+        const scrollable = doc.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0;
+        progress.style.width = `${ratio * 100}%`;
+      }
+      window.addEventListener("scroll", updateProgress, { passive:true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

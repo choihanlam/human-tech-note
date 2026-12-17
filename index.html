@@ -252,7 +252,10 @@ main{width:min(1180px,calc(100% - 40px));margin:auto;padding:48px 0 100px}.hero{
 .featured-all{display:inline-block;margin-top:20px;color:var(--green);font-size:13px;font-weight:750}
 @media(max-width:1000px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.featured-grid,.featured-identity{grid-template-columns:1fr}.featured-note{min-height:0;padding:19px}.featured-identity>div{padding:16px 18px}}
-</style></head><body><div class="bgfx"></div><nav><div class="nav"><a class="brand" href="#top"><i class="ti ti-book-2"></i> Human Tech Note <small>by 최한람</small></a><div class="nav-links"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#perspective">Featured</a><a href="#research">Research</a><a href="#published">Archive</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></nav><main id="top"><header class="hero"><div class="eyebrow">Research &amp; Practice Archive · 2026.05–12</div><h1>Security &amp; IT Planner<br/>기술과 비즈니스를 연결합니다.</h1><p>업무 프로세스를 분석해 정보보호 정책과 IT 운영 개선으로 연결하는 실무자입니다.</p><p class="sub">공군의 체계적 시스템 운영, KT 지니뮤직의 B2C 플랫폼 IT기획·정보보호, 서강 MOT 연구를 바탕으로 산업·기술·투자에 대한 판단 근거를 기록합니다.</p></header>
+
+/* Professional activities: distinct from employment history. */
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.activity-card{min-width:0;padding:24px 26px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.032);display:flex;flex-direction:column}.activity-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.025em}.activity-meta span:last-child{color:var(--green)}.activity-card h3{font-size:21px;line-height:1.4;letter-spacing:-.03em;margin:15px 0 4px}.activity-role{font-size:13px;font-weight:700;color:var(--green);margin:0 0 10px}.activity-card ul{margin:8px 0 20px;padding-left:20px;font-size:14px;line-height:1.8;color:var(--mut)}.activity-card li+li{margin-top:7px}.activity-card .expertise-research{margin-top:auto}@media(max-width:760px){.activity-grid{grid-template-columns:1fr}.activity-card{padding:20px}.activity-card h3{font-size:19px}}
+</style></head><body><div class="bgfx"></div><nav><div class="nav"><a class="brand" href="#top"><i class="ti ti-book-2"></i> Human Tech Note <small>by 최한람</small></a><div class="nav-links"><a href="#about">About</a><a href="#activities">Activities</a><a href="#expertise">Expertise</a><a href="#perspective">Featured</a><a href="#research">Research</a><a href="#published">Archive</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></nav><main id="top"><header class="hero"><div class="eyebrow">Research &amp; Practice Archive · 2026.05–12</div><h1>Security &amp; IT Planner<br/>기술과 비즈니스를 연결합니다.</h1><p>업무 프로세스를 분석해 정보보호 정책과 IT 운영 개선으로 연결하는 실무자입니다.</p><p class="sub">공군의 체계적 시스템 운영, KT 지니뮤직의 B2C 플랫폼 IT기획·정보보호, 서강 MOT 연구를 바탕으로 산업·기술·투자에 대한 판단 근거를 기록합니다.</p></header>
 <section class="top-profile" id="about" aria-label="Experience and Awards">
   <div class="profile-block">
     <div class="profile-head"><h2>Experience Base</h2><span>Career Timeline</span></div>
@@ -328,6 +331,24 @@ main{width:min(1180px,calc(100% - 40px));margin:auto;padding:48px 0 100px}.hero{
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="portfolio-section activities-section" id="activities" aria-labelledby="activitiesTitle">
+  <div class="section-head"><div><div class="kicker">Professional Activities · Community &amp; National Service</div><h2 id="activitiesTitle">실무 경험을 사회적 기여로 연결합니다.</h2></div><p>기업에서 축적한 IT기획과 정보보호 경험을 지역사회와 국방 분야로 확장하고 있습니다.</p></div>
+  <div class="activity-grid">
+    <article class="activity-card">
+      <div class="activity-meta"><span><i class="ti ti-shield-check" aria-hidden="true"></i> COMMUNITY SECURITY</span><span>비상근 봉사활동</span></div>
+      <h3>서울평강교회 재난예방위원회(iSafe)</h3><p class="activity-role">정보보호 활동</p>
+      <ul><li>정보보호 관리체계 수립 지원 및 정보자산·네트워크·저장시스템 보안 현황 분석</li><li>침해사고 대응 지원 및 재발방지 대책 수립, 계정·접근통제 정책 개선방안 제안</li><li>보안솔루션 도입 검토 및 정보보호 운영체계 개선 추진</li></ul>
+      <div class="expertise-research"><span>Security Governance</span><span>보안 컨설팅</span><span>침해사고 대응</span><span>보안정책</span><span>IT 인프라</span></div>
+    </article>
+    <article class="activity-card">
+      <div class="activity-meta"><span><i class="ti ti-shield-lock" aria-hidden="true"></i> NATIONAL CYBER RESERVE</span><span>2026.12.16 승인</span></div>
+      <h3>국방부 예비전력 첨단기술 전문가</h3><p class="activity-role">사이버 분야 · 전문가 승인</p>
+      <ul><li>국방부 예비전력 첨단기술 전문가 사이버 분야 승인(2026.12.16.)</li><li>군 정보통신체계 운영 및 민간기업 IT·정보보호 실무 경험을 기반으로 국방 사이버 전문 예비전력 참여</li></ul>
+      <div class="expertise-research"><span>Cybersecurity</span><span>국방 사이버</span><span>Engineering</span><span>전문 예비전력</span></div>
+    </article>
   </div>
 </section>
 
